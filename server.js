@@ -70,6 +70,40 @@ app.post('/admission', (req,res)=>{
 
 });
 
-app.listen(3000, ()=>{
+// Save Notice
+
+ app.post('/notice',(req,res)=>{
+
+    const notices=
+    JSON.parse(
+    fs.readFileSync('notices.json')
+    );
+
+    notices.push(req.body);
+
+    fs.writeFileSync(
+    'notices.json',
+    JSON.stringify(notices,null,2)
+    );
+
+    res.json({
+    message:'Notice Saved Successfully'
+    });
+
+});
+// Get Notices
+
+ app.get('/notices',(req,res)=>{
+
+    const notices =
+    JSON.parse(
+    fs.readFileSync('notices.json')
+    );
+
+    res.json(notices);
+
+});
+
+ app.listen(3000, ()=>{
     console.log('Server Running On Port 3000');
 });

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notice Management</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f1fff1;
+padding:20px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:700px;
+margin:auto;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+}
+
+button{
+background:green;
+color:white;
+border:none;
+padding:10px 20px;
+margin-top:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Notice Management</h2>
+
+<textarea id="notice"></textarea>
+
+<button onclick="saveNotice()">
+Save Notice
+</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+async function saveNotice(){
+
+const notice=
+document.getElementById("notice").value;
+
+const response=
+await fetch(
+'http://localhost:3000/notice',
+{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({notice})
+}
+);
+
+const data=
+await response.json();
+
+document.getElementById("msg").innerHTML=
+data.message;
+
+}
+
+</script>
+
+</body>
+</html>
