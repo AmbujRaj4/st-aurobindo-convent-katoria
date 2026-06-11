@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Search</title>
+</head>
+<body>
+
+<h1>Student Result Search</h1>
+
+<input type="text" id="roll" placeholder="Enter Roll Number">
+<button onclick="searchResult()">Search</button>
+
+<div id="result"></div>
+
+<script>
+async function searchResult(){
+
+    const roll =
+    document.getElementById('roll').value;
+
+    const response =
+    await fetch(
+    `http://localhost:3000/result/${roll}`
+    );
+
+    const data =
+    await response.json();
+
+    document.getElementById('result').innerHTML = `
+        <h3>${data.name}</h3>
+        <p>Class: ${data.class}</p>
+        <p>Math: ${data.math}</p>
+        <p>Science: ${data.science}</p>
+        <p>Result: ${data.result}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

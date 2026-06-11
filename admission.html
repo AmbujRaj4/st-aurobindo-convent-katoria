@@ -1,32 +1,56 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Admission</title>
-<link rel="stylesheet" href="style.css">
+<title>Online Admission</title>
 </head>
 <body>
 
-<header>
-<h1>Admission Form</h1>
-</header>
+<h1>Online Admission Form</h1>
 
-<section id="admission">
+<input type="text" id="name" placeholder="Student Name">
+<br><br>
 
-<form>
+<input type="text" id="father" placeholder="Father Name">
+<br><br>
 
-<input type="text" placeholder="Student Name">
+<input type="text" id="class" placeholder="Class">
+<br><br>
 
-<input type="text" placeholder="Father Name">
-
-<input type="number" placeholder="Mobile Number">
-
-<button>
-Apply Now
+<button onclick="submitAdmission()">
+Submit Admission
 </button>
 
-</form>
+<p id="msg"></p>
 
-</section>
+<script>
+
+async function submitAdmission(){
+
+const data = {
+name: document.getElementById('name').value,
+father: document.getElementById('father').value,
+class: document.getElementById('class').value
+};
+
+const response = await fetch(
+'http://localhost:3000/admission',
+{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify(data)
+}
+);
+
+const result = await response.json();
+
+document.getElementById('msg').innerHTML =
+result.message;
+
+}
+
+</script>
 
 </body>
 </html>

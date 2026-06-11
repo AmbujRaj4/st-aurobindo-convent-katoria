@@ -1,0 +1,19 @@
+[
+  {
+    "roll":"1001",
+    "name":"Rahul Kumar",
+    "class":"10",
+    "math":95,
+    "science":91,
+    "result":"PASS"
+  },
+  {
+    "roll":"1002",
+    "name":"Aman Kumar",
+    "class":"9",
+    "math":88,
+    "science":85,
+    "result":"PASS"
+  }
+]
+

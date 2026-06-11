@@ -1,1 +1,4 @@
-console.log("School Website Loaded");
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("show");
+}
+
